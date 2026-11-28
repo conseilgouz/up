@@ -152,12 +152,15 @@ class plgContentUpInstallerScript
                     $actionsList[] = 'popup'; // new options
                 }
                 if ($previous_version && $previous_version < '6.1.15') { // version 6.1.15
-                    $actionsList[] = 'ajax_view';
                     $actionsList[] = 'facebook_timeline'; // facebook sdk version 27.0
-                    $actionsList[] = 'file_download';
-                    $actionsList[] = 'upfilescleaner';
                 }
-                $actionsList[] = 'meteo_france'; // 6.1.16
+                if ($previous_version && $previous_version < '6.1.16') { // version 6.1.15
+                    $actionsList[] = 'meteo_france'; // 6.1.16
+                }
+                // 6.1.17 : clear cache goes to UP class
+                $actionsList[] = 'ajax_view';
+                $actionsList[] = 'file_download';
+                $actionsList[] = 'upfilescleaner';
             }
             foreach ($actionsList as $action) {
                 $dir = $path.'actions/' . $action;
