@@ -76,27 +76,6 @@ class file_download extends Lomart\Plugin\Content\Up\Extension\Up
             'css-head' => '', // règles CSS définies par le webmaster (ajout dans le head)
             'filter' => '' // condition pour exécuter l'action
         );
-        // Cache/Session conflict : clear com_content cache
-        $cacheModel = Factory::getApplication()->bootComponent('com_cache')->getMVCFactory()->createModel('Cache', 'Administrator', ['ignore_request' => true]);
-        $cache = $cacheModel->getCache() ?? null;
-        if ($cache) {
-            if ($cache->options['storage'] == "file") { // cache = files : delete com_content cached files
-                $base = $cache->options['cachebase'];
-                if (is_dir($base.'/com_content')) {
-                    foreach (scandir($base.'/com_content') as $item) {
-                        if (!file_exists($base.'/com_content/'.$item)) {
-                            continue;
-                        }
-                        if ($item == '.' || $item == '..' || $item == 'index.html') {
-                            continue;
-                        }
-                        unlink($base.'/com_content/'.$item);
-                    }
-                }
-            } else { //
-                $cache->clean('com_content');
-            }
-        }
         // si contenu, c'est le template
         if ($this->content && ! isset($this->options_user['template'])) {
             $this->options_user['template'] = $this->content;

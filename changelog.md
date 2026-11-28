@@ -1,4 +1,16 @@
-## 23/10/2026 : version 6.1.16
+## 28/11/2026 : version 6.1.17
+
+#### Modification interne
+
+- nettoyage du cache avant d'exécuter une action UP
+
+#### Modifications actions
+
+- ajax_view : clear cache/com_content dans UP.php
+- file_download : clear cache/com_content dans UP.php
+- upfilescleaner : clear cache/com_content dans UP.php
+
+## 23/11/2026 : version 6.1.16
 
 ### Nouvelle action
 
