@@ -3,6 +3,7 @@
 #### Modification interne
 
 - nettoyage du cache avant d'exécuter une action UP
+- nouveau fichier changelog.xml
 
 #### Modifications actions
 
@@ -29,7 +30,7 @@
 - upfilescleaner : suppression notice scandir si cache/com_content absent
 - facebook_timeline : facebook sdk version 27.0
 
-## 16/11/2026 : version 6.1.14
+## 16/10/2026 : version 6.1.14
 
 #### Modifications actions
 

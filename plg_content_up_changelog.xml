@@ -1,0 +1,206 @@
+<changelogs>
+	<changelog>
+		<element>up</element>
+		<type>plugin</type>
+		<group>content</group>
+		<version>6.1.17</version>
+        <note>
+            <item>Update : 28/11/2026</item>
+        </note>
+        <change>
+            <item>nouveau fichier changelog.xml</item>
+            <item>UP : nettoyage du cache avant d'exécuter une action UP</item>
+            <item>ajax_view : clear cache/com_content dans UP.php</item>
+            <item>file_download : clear cache/com_content dans UP.php</item>
+            <item>upfilescleaner : clear cache/com_content dans UP.php</item>
+        </change>
+	</changelog>
+	<changelog>
+		<element>up</element>
+		<type>plugin</type>
+		<group>content</group>
+		<version>6.1.16</version>
+        <note>
+            <item>Update : 23/11/2026</item>
+        </note>
+        <addition>
+            <item>code : nouvelle action permettant d'afficher du code sans l'exécuter dans un article</item>
+        </addition>
+        <fix>
+            <item>meteo_france : suppression des lignes de test en fin d'action</item>
+        </fix>
+	</changelog>
+	<changelog>
+		<element>up</element>
+		<type>plugin</type>
+		<group>content</group>
+		<version>6.1.15</version>
+        <note>
+            <item>Update : 18/10/2026</item>
+        </note>
+        <fix>
+            <item>ajax_view : suppression notice scandir si cache/com_content absent</item>
+            <item>file_download : suppression notice scandir si cache/com_content absent</item>
+            <item>upfilescleaner : suppression notice scandir si cache/com_content absent</item>
+            <item>facebook_timeline : facebook sdk version 27.0</item>
+        </fix>
+	</changelog>
+	<changelog>
+		<element>up</element>
+		<type>plugin</type>
+		<group>content</group>
+		<version>6.1.14</version>
+        <note>
+            <item>Update : 16/10/2026</item>
+        </note>
+        <change>
+            <item>bg_slideshow : Vegas 3.0.0 (sans jQuery)</item>
+            <item>facebook_timeline : facebook sdk version 27.0</item>
+            <item>image_gallery : infinite-scroll en version 5.0.0</item>
+            <item>image_pannelum : mise à jour pannelum.js en version 2.5.7</item>
+            <item>pdf : pdfjs version 6.5.438</item>
+            <item>popup : modification cookie, nouvelle option closeDelay, ajout de exit sur le mode d'activation</item>
+        </change>
+	</changelog>
+	<changelog>
+		<element>up</element>
+		<type>plugin</type>
+		<group>content</group>
+		<version>6.1.13</version>
+        <note>
+            <item>Update : 10/10/2026</item>
+        </note>
+        <fix>
+            <item>ajax_view : clear com_content cache to avoid session conflict</item>
+            <item>file_download : clear com_content cache to avoid session conflict</item>
+            <item>upfilescleaner : clear com_content cache to avoid session conflict</item>
+        </fix>
+	</changelog>
+	<changelog>
+	<changelog>
+		<element>up</element>
+		<type>plugin</type>
+		<group>content</group>
+		<version>6.1.11</version>
+        <note>
+            <item>Update : 06/10/2026</item>
+        </note>
+        <addition>
+            <item>chart : nouveau paramètre pieorder : tri des données asc/desc, suivi des couleurs définies</item>
+        </addition>
+        <fix>
+            <item>jcontent_by_categories : prepared statments : récupération des tags dans contentitem_tag_map incorrecte</item>
+            <item>jcontent_by_subcat : prepared statments : récupération des tags dans contentitem_tag_map incorrecte</item>
+            <item>jcontent_by_tags : prepared statments : récupération des tags dans contentitem_tag_map incorrecte</item>
+            <item>jcontent_info : prepared statments : récupération des tags dans contentitem_tag_map incorrecte</item>
+            <item>jcontent_metadata : prepared statments : récupération des tags dans contentitem_tag_map incorrecte</item>
+        </fix>
+	</changelog>
+	<changelog>
+		<element>up</element>
+		<type>plugin</type>
+		<group>content</group>
+		<version>6.1.8</version>
+        <note>
+            <item>Update : 03/10/2026</item>
+        </note>
+        <addition>
+            <item>Utilisation d'un serveur de backup pour les fichiers zip des actions si github en erreur</item>
+        </addition>
+	</changelog>
+	<changelog>
+		<element>up</element>
+		<type>plugin</type>
+		<group>content</group>
+		<version>6.1.7</version>
+        <note>
+            <item>Update : 01/10/2026</item>
+        </note>
+        <fix>
+            <item>table_sort : suppression du warning undefined array key id si message d'info en provenance de l'étape précédente</item>
+        </fix>
+	</changelog>
+	<changelog>
+		<element>up</element>
+		<type>plugin</type>
+		<group>content</group>
+		<version>6.1.6</version>
+        <note>
+            <item>Update : 28/09/2026</item>
+        </note>
+        <change>
+            <item>data2table : nouveau paramétre no-data-html</item>
+        </change>
+        <fix>
+            <item>data_info : correction du libellé d'un message d'erreur</item>
+            <item>table-by-rows : gestion du message d'info en provenance de l'étape précédente (ex data2table)</item>
+            <item>table_fixe : gestion du message d'info en provenance de l'étape précédente (ex data2table)</item>
+            <item>table_sort : gestion du message d'info en provenance de l'étape précédente (ex data2table)</item>
+        </fix>
+	</changelog>
+	<changelog>
+		<element>up</element>
+		<type>plugin</type>
+		<group>content</group>
+		<version>6.1.5</version>
+        <note>
+            <item>Update : 28/09/2026</item>
+        </note>
+        <fix>
+            <item>sql :suppression de warning ligne 441, order en majuscule, erreur sur gestion de order, gestion order multiples</item>
+            <item>file_download : nom de la zone hits/times incorrect</item>
+            <item>data.php :fonction up_date_format : format incorrect</item>
+            <item> UpHelper : appel à msg_info incorrect sur debug,warning sur UpHelper lignes 3113/3122 si aucune ligne sur les actions csv2table et data2table</item>
+        </fix>
+	</changelog>
+	<changelog>
+		<element>up</element>
+		<type>plugin</type>
+		<group>content</group>
+		<version>6.1.0</version>
+        <note>
+            <item>Update : 26/09/2026</item>
+        </note>
+        <change>
+            <item>nouveau paramétre : liste des actions réservées aux administrateurs (admin/super admin)</item>
+            <item>UP : contrôle de session sur les commandes AJAX, contrôle des actions réservées</item>
+        </change>
+        <fix>
+            <item>chargement des actions depuis github : ajout du contrôle SSL dans les commandes curl</item>
+            <item>action ajax_view (admin): contrôle des types de fichier, blocage accès transversal</item>
+            <item>action csv_info : accepte uniquement les fichiers csv/txt/ini, blocage accès transversal</item>
+            <item>action csv2def : accepte uniquement les fichiers csv/txt/ini, blocage accès transversal</item>
+            <item>action csv2list : accepte uniquement les fichiers csv/txt/ini, blocage accès transversal</item>
+            <item>action file_download : paramètres dans la session, blocage accès transversal, vérification du répertoire de base</item>
+            <item>action file_explorer : blocage accès transversal, vérification du répertoire de base</item>
+            <item>action file_in_content : blocage accès transversal, vérification du répertoire de base,accepte uniquement fichier csv ou txt en entrée</item>
+            <item>action file_office_view : blocage accès transversal, vérification du répertoire de base</item>
+            <item>action file_view : blocage accès transversal, vérification du répertoire de base, uniquement type txt, csv, html</item>
+            <item>action folder_list : blocage accès transversal, vérification du répertoire de base</item>
+            <item>action form_select : contrôle du fichier sur le serveur, accepte uniquement fichier csv ou txt en entrée</item>
+            <item>action get (admin): utilisation de IPHelper</item>
+            <item>action image_compare : contrôle des fichiers images sur le serveur</item>
+            <item>action image_random :  contrôle des fichiers images sur le serveur</item>
+            <item>action image_secure (admin) : contrôle de l'image sur le serveur, devient une action admin (à cause du paramètre suppression)</item>
+            <item>action jcat_image : remplacement requête SQL par model, utilisation des prepared_statements</item>
+            <item>action jcategories_by_tags : sécurisation des requêtes SQL</item>
+            <item>action jcategories_list : remplacement requête SQL par model, utilisation des prepared_statements</item>
+            <item>action jcontent_by_tags : sécurisation des requêtes SQL, utilisation des prepared_statements</item>
+            <item>action jcontent_by_categories : sécurisation des requêtes SQL</item>
+            <item>action jcontent_by_subcat : remplacement requête SQL par model,  utilisation des prepared_statements</item>
+            <item>action jcontent_list : remplacement requête SQL par model, utilisation des prepared_statements</item>
+            <item>action jcontent_meta : remplacement requête SQL par model, utilisation des prepared_statements</item>
+            <item>action jextensions_list (admin) : vérification du type d'extensions, utilisation des prepared_statements</item>
+            <item>action jmenus_list (admin) : remplacement requête SQL par model, utilisation des prepared_statements</item>
+            <item>action jmenus_metadata (admin) : remplacement requête SQL par model, utilisation des prepared_statements</item>
+            <item>action jmodules_list (admin) : utilisation des prepared_statements</item>
+            <item>action markdown : blocage accès transversal, vérification du répertoire de base, accepte seulement fichier md ou txt</item>
+            <item>action php (admin): ajout de variables dans la liste des commandes interdites</item>
+            <item>action random : blocage accès transversal, vérification du répertoire de base, vérification des extensions autorisées</item>
+            <item>action sitemap (admin) : utilisation des prepared_statements</item>
+            <item>action site_stat (admin): sécurisation du répertoire dir-logs, ajout ::1 dans ip-list, utilisation de IPHelper, remplacement requête SQL par model</item>
+            <item>action site_visit (admin): sécurisation du répertoire dir-logs, ajout ::1 dans ip-list, utilisation de IPHelper</item>
+            <item>action upfilecleaner (admin): contrôle des extensions, blocage accès transversal, nettoyage des fichiers en fin de traitement</item>
+        </fix>
+	</changelog>
+</changelogs>
