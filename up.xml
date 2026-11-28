@@ -180,7 +180,7 @@
     </config>
     <!-- Script lors update -->
         <scriptfile>install.php</scriptfile>
-	<changelogurl>https://github.com/conseilgouz/up/master/plg_content_up_changelog.xml</changelogurl>
+	<changelogurl>https://github.com/conseilgouz/up/blob/UP6/plg_content_up_changelog.xml</changelogurl>
         
     <!-- Update servers -->
     <updateservers>
