@@ -1,4 +1,4 @@
-## 28/11/2026 : version 6.1.17
+## 29/11/2026 : version 6.1.18
 
 #### Modification interne
 
