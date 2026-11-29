@@ -3,9 +3,9 @@
 		<element>up</element>
 		<type>plugin</type>
 		<group>content</group>
-		<version>6.1.17</version>
+		<version>6.1.18</version>
         <note>
-            <item>Update : 28/11/2026</item>
+            <item>Update : 29/11/2026</item>
         </note>
         <change>
             <item>nouveau fichier changelog.xml</item>

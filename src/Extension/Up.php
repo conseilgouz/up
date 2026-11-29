@@ -382,6 +382,36 @@ class UP extends CMSPlugin implements SubscriberInterface
                 return false;
             }
 
+            // Cache/Session conflict : clear com_content cache
+            $cacheModel = Factory::getApplication()->bootComponent('com_cache')->getMVCFactory()->createModel('Cache', 'Administrator', ['ignore_request' => true]);
+            $cache = $cacheModel->getCache() ?? null;
+            if ($cache) {
+                $caches = ['com_plugins'];
+                if (isset($article->id)) {
+                    $caches[] = 'com_content';
+                } else {
+                    $caches[] = 'com_modules';
+                }
+                foreach ($caches as $one) {
+                    if ($cache->options['storage'] == "file") { // cache = files : delete com_content cached files
+                        $base = $cache->options['cachebase'];
+                        if (is_dir($base.'/'.$one)) {
+                            foreach (scandir($base.'/'.$one) as $item) {
+                                if (!file_exists($base.'/'.$one.'/'.$item)) {
+                                    continue;
+                                }
+                                if ($item == '.' || $item == '..' || $item == 'index.html') {
+                                    continue;
+                                }
+                                unlink($base.'/'.$one.'/'.$item);
+                            }
+                        }
+                    } else { //
+                        $cache->clean('com_content');
+                    }
+                }
+            }
+
             // ==========> C'EST BON, IL FAUT Y ALLER !
             // fonctions utilitaires pour les actions
             // include_once $this->upPath . 'upAction.php';
