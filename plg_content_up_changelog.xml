@@ -3,6 +3,24 @@
 		<element>up</element>
 		<type>plugin</type>
 		<group>content</group>
+		<version>6.1.19</version>
+        <note>
+            <item>Update : 10/12/2026</item>
+        </note>
+        <fix>
+            <item>move cache clean out of UP</item>
+            <item>new clean_cache function in helper</item>
+            <item>ajax_view : call helper clean_cache</item>
+            <item>file_download : call helper clean_cache</item>
+            <item>upfilescleaner : call helper clean_cache</item>
+            <item>image_random : call helper clean_cache</item>
+            <item>popup : call helper clean_cache</item>
+        </fix>
+	</changelog>
+	<changelog>
+		<element>up</element>
+		<type>plugin</type>
+		<group>content</group>
 		<version>6.1.18</version>
         <note>
             <item>Update : 29/11/2026</item>

@@ -56,6 +56,8 @@ class ajax_view extends Lomart\Plugin\Content\Up\Extension\Up
             'style' => '', // style inline pour bloc
             'css-head' => '' // règles CSS définies par le webmaster (ajout dans le head)
         );
+        // Nettoyage du cache : ne pas garder la valeur précédemment chargée
+        UpHelper::clean_cache($this);
 
         // fusion et controle des options
         $options = UpHelper::ctrl_options($this, $options_def);
@@ -96,16 +98,16 @@ class ajax_view extends Lomart\Plugin\Content\Up\Extension\Up
         $session = Factory::getApplication()->getSession();
         $me = $options['id'];
         $session->clear($me.'ajaxview.md5');
-        $session->set($me,'ajax_view');
+        $session->set($me, 'ajax_view');
         if (! empty($options['password'])) {
             $session->set($me.'ajaxview.md5', password_hash($options['password'], PASSWORD_DEFAULT));
             $session->set($me.'ajaxview.target', $target);
             $attr_btn['data-md5'] = "1";
         }
-        $session->set($me.'ajaxview.content',$target);
-        $session->set($me.'ajaxview.type',$type);
-        $session->set($me.'ajaxview.html',$options['HTML']);
-        $session->set($me.'ajaxview.eol',$options['EOL']);
+        $session->set($me.'ajaxview.content', $target);
+        $session->set($me.'ajaxview.type', $type);
+        $session->set($me.'ajaxview.html', $options['HTML']);
+        $session->set($me.'ajaxview.eol', $options['EOL']);
         $session->set($me.'ajaxview.extimages', $options['ext-images']);
         UpHelper::get_attr_style($this, $attr_btn, $options['btn-style'], 'ajax-view-btn', $options['id']);
 

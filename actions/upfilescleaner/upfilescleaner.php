@@ -58,6 +58,8 @@ class upfilescleaner extends Lomart\Plugin\Content\Up\Extension\Up
         if (!$user->authorise('core.manage')) {
             return '<img src="'.$this->upPath.'assets/img/ico-danger.png"/>&nbsp;Not for your eyes';
         }
+        // Nettoyage du cache (conflit avec appel AJAX)
+        UpHelper::clean_cache($this);
 
         // ==== FUSION ET CONTROLE DES OPTIONS ====
         // ========================================

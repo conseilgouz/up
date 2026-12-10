@@ -84,6 +84,9 @@ class popup extends Lomart\Plugin\Content\Up\Extension\Up
         if (UpHelper::filter_ok($this,$options['filter']) !== true)
             return '';
 
+        // Nettoyage du cache : ne pas garder la valeur précédemment chargée
+        UpHelper::clean_cache($this);
+
         // === CSS-HEAD
         UpHelper::load_css_head($this,$options['css-head']);
 

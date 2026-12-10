@@ -14,6 +14,7 @@ v6.0.21 : action get : ne pas supprimer le répertoire lib en mise à jour auto
           set github key if defined
 v6.0.25 : up_date_format : lib/intl non installé : gérer l'erreur
 v6.1.8 : serveur de backup pour les actions en zip
+v6.1.19 : fonction clean_cache
 */
 
 namespace Lomart\Plugin\Content\Up\Helper;
@@ -3693,6 +3694,42 @@ class UpHelper
             }
         }
         return rmdir($dir);
+    }
+    /*
+        Certaines action ont besoin d'un nettoyage du cache :
+        - pour éviter les conflits (actions utilisant AJAX par exemple)
+        - pour ne pas afficher la valeur du cache (image_random)
+    */
+    public static function clean_cache($up)
+    {
+        // Cache/Session conflict : clear com_content cache
+        $cacheModel = Factory::getApplication()->bootComponent('com_cache')->getMVCFactory()->createModel('Cache', 'Administrator', ['ignore_request' => true]);
+        $cache = $cacheModel->getCache() ?? null;
+        if ($cache) {
+            if (isset($up->article->id)) { // article ?
+                $caches = ['com_content'];
+            } else { // module ?
+                $caches = ['mod_custom'];
+            }
+            foreach ($caches as $one) {
+                if ($cache->options['storage'] == "file") { // cache = files : delete com_content cached files
+                    $base = $cache->options['cachebase'];
+                    if (is_dir($base.'/'.$one)) {
+                        foreach (scandir($base.'/'.$one) as $item) {
+                            if (!file_exists($base.'/'.$one.'/'.$item)) {
+                                continue;
+                            }
+                            if ($item == '.' || $item == '..' || $item == 'index.html') {
+                                continue;
+                            }
+                            unlink($base.'/'.$one.'/'.$item);
+                        }
+                    }
+                } else { //
+                    $cache->clean($one);
+                }
+            }
+        }
     }
     // fin class UpHelper
 }

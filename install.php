@@ -148,8 +148,6 @@ class plgContentUpInstallerScript
                     $actionsList[] = 'bg_slideshow'; // vegas 3.0.0 hors jQuery
                     $actionsList[] = 'image_pannelum'; // pannelum.js version 2.5.7
                     $actionsList[] = 'image_gallery'; // infinite-scroll.js en 5.0.0
-                    $actionsList[] = 'pdf'; // pdfjs version 6.5.438
-                    $actionsList[] = 'popup'; // new options
                 }
                 if ($previous_version && $previous_version < '6.1.15') { // version 6.1.15
                     $actionsList[] = 'facebook_timeline'; // facebook sdk version 27.0
@@ -157,10 +155,13 @@ class plgContentUpInstallerScript
                 if ($previous_version && $previous_version < '6.1.16') { // version 6.1.15
                     $actionsList[] = 'meteo_france'; // 6.1.16
                 }
-                // 6.1.17 : clear cache goes to UP class
-                $actionsList[] = 'ajax_view';
-                $actionsList[] = 'file_download';
-                $actionsList[] = 'upfilescleaner';
+                // 6.1.18 : clear cache goes back to actions
+                $actionsList[] = 'ajax_view'; // cache
+                $actionsList[] = 'file_download'; // cache
+                $actionsList[] = 'upfilescleaner'; // cache
+                $actionsList[] = 'pdf'; // cache
+                $actionsList[] = 'popup'; // cache
+                $actionsList[] = 'image_random'; // cache
             }
             foreach ($actionsList as $action) {
                 $dir = $path.'actions/' . $action;

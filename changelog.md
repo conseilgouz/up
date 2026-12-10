@@ -1,3 +1,17 @@
+## 10/12/2026 : version 6.1.19
+
+#### Modification interne
+
+- nettoyage du cache dans helper au lieu de UP
+
+#### Modifications actions
+
+- ajax_view : call helper clean_cache
+- file_download : call helper clean_cache
+- upfilescleaner : call helper clean_cache
+- image_random : call helper clean_cache
+- popup : call helper clean_cache
+
 ## 29/11/2026 : version 6.1.18
 
 #### Modification interne

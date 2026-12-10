@@ -45,6 +45,8 @@ class image_random extends Lomart\Plugin\Content\Up\Extension\Up
             'style' => '', // style inline pour bloc
             'css-head' => '' // style ajouté dans le HEAD de la page
         );
+        // Nettoyage du cache : ne pas garder la valeur précédemment chargée
+        UpHelper::clean_cache($this);
 
         // fusion et controle des options
         $this->options = UpHelper::ctrl_options($this,$options_def);
