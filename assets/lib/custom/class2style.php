@@ -1,4 +1,14 @@
 <?php
+/**
+ *
+ * @package plg_UP for Joomla!
+ * @author Lomart
+ * @copyright (c) 2026 Lomart
+ * @license   <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">GNU/GPLv3</a>
+ *
+ * */
+
+defined('_JEXEC') or die('Restricted access');
 
 $class2style = array('abs-bloc' => 'position:relative',
 'abs-bottom' => 'position:absolute;bottom:0',

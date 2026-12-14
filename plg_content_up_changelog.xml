@@ -3,6 +3,18 @@
 		<element>up</element>
 		<type>plugin</type>
 		<group>content</group>
+		<version>6.1.20</version>
+        <note>
+            <item>Update : 14/12/2026</item>
+        </note>
+        <fix>
+            <item>Fix JED Checker notices/errors</item>
+        </fix>
+	</changelog>
+	<changelog>
+		<element>up</element>
+		<type>plugin</type>
+		<group>content</group>
 		<version>6.1.19</version>
         <note>
             <item>Update : 10/12/2026</item>
